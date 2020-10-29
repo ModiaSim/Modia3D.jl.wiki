@@ -4,4 +4,4 @@ Welcome to the Modia3D.jl wiki!
 
 * Indentation: 4 spaces
 * Language: American english
-* Branch names: <username>_<description> e.g. GerhardHippmann_introduceSimpleTestResultChecks
+* Branch names: \<username\>_\<description\> in lower camel case e.g. GerhardHippmann_introduceSimpleTestResultChecks
