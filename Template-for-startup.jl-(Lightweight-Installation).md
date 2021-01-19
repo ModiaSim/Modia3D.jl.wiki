@@ -1,69 +1,36 @@
 # Create your own startup file
 1. Copy the template below
 2. Store the template file under `<path-to-julia-home>\.julia\config\startup.jl`
-3. Adapt the `<path-to-julia-home>` variables to your needs (line 37, 60) and save it
+3. Adapt the `juliaWorkingDir` variable to your needs (line 5) and save it (be aware of using /)
 4. Whenever Julia is started, this `startup.jl` file is executed.
 
 ```
+# Julia startup file
 # This file should contain site-specific commands to be executed on Julia startup;
 # Users may store their own personal commands in `~/.julia/config/startup.jl`.
 
-# Define string macro:  R"string"  which does not interpret special characters like \ in string
-macro R_str(s)
-  s
-end
+# set variable: juliaWorkingDir, be aware of using /
+juliaWorkingDir = "D:/home/.julia/dev"
 
-
-println("... execution of ", @__FILE__)
-# Change prompt colors, since default ones are hard to see on white background
-function customize_colors(repl)
-   # Customize colors:
-   #   https://docs.julialang.org/en/latest/stdlib/REPL/
-   #
-   # Available colors:
-   #   ?Base.text_colors
-   #      :normal, :default, :bold, :black, :blink, :blue, :cyan, :green, :hidden, 
-   #      :light_black, :light_blue, :light_cyan, :light_green, :light_magenta,
-   #      :light_red, :light_yellow, :magenta, :nothing, :red, :reverse, :underline,
-   #      :white, or :yellow as well as the integers 0 to 255 inclusive.
-   #
-   repl.prompt_color = Base.text_colors[:blue]
-   repl.help_color   = Base.text_colors[:magenta]
-   repl.shell_color  = Base.text_colors[:magenta]
-   repl.input_color  = Base.text_colors[:magenta]
-   repl.answer_color = Base.text_colors[:magenta] 
-end
-Base.atreplinit(customize_colors)
-ENV["JULIA_WARN_COLOR"] = :light_red
-ENV["JULIA_INFO_COLOR"] = :magenta
-
-
-# Package directory is defined with environment variable:
-# JULIA_DEPOT_PATH
-# Change Directory of Julia package directory (default: in %USERPROFILE%\.julia)
-ENV["JULIA_DEPOT_PATH"] = R"<path-to-julia-home>\.julia"
+println("... executing startup file ", @__FILE__)
 println("... Julia package directories: ", DEPOT_PATH)
 
+# Change Directory of Julia package directory (default: in %USERPROFILE%\.julia)
+cd(juliaWorkingDir)
+println("... Starting Julia in " * pwd())
 
-# Support revise()
-# https://timholy.github.io/Revise.jl/stable/
-atreplinit() do repl
-    @async try
-        sleep(0.1)
-        @eval using Revise
-        @async Revise.wait_steal_repl_backend()
-    catch
-        @warn("Could not load Revise. Did you Pkg.add("Revise")?")
-    end
+# Support revise() in order that code changes are automatically compiled
+# (https://timholy.github.io/Revise.jl/stable/config.html)
+try
+    @eval using Revise
+    # Turn on Revise's automatic-evaluation behavior
+    Revise.async_steal_repl_backend()
+    println("... Revise started")
+catch err
+    @warn "... Could not load Revise."
 end
 
-
-# Package Makie is used for plotting (it's installed at the first time using ModiaMath)
+# Package Makie is used for plotting (it's installed at the first time using ModiaMath), other options are PyPlot/Makie/Nothing
 ENV["MODIA_PLOT_PACKAGE"] = "Makie"
-println("...    ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
-
-
-# all added packages are stored under .\julia\packages
-cd(R"<path-to-julia-home>\.julia\dev")
-println("... Starting Julia in " * pwd())
+println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
 ```
