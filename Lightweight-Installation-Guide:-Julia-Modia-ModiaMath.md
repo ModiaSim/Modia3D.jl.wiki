@@ -35,12 +35,12 @@ Downloading, installing and testing packages take some time, so be patient and d
 2. Adding some packages, typing the following into the `REPL`
     * `using Pkg`
     * `Pkg.add("Revise")`
-    * `Pkg.add(path="https://rmc-github.robotic.dlr.de/DLR-SR/ModiaMath.git")`
-    * `Pkg.add("Modia")`
+    * `Pkg.add(path="https://github.com/ModiaSim/ModiaMath.jl.git")`
+    * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl.git")`
     * `exit()`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
-    * Open [startup.jl template](https://rmc-github.robotic.dlr.de/neum-ar/Modia3D/wiki/Template-for-startup.jl-file-for-students), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
+    * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl-(Lightweight-Installation)), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
 4. Test ModiaMath and Modia package
     * Open a Julia `REPL`
     * `using ModiaMath`
