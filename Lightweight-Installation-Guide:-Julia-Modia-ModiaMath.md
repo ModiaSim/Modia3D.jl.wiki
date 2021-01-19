@@ -32,7 +32,7 @@ You need to define where all Julia packages like ModiaMath and Modia are stored.
 ## Installing Packages and Configuring Julia Modia / ModiaMath Packages
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
-    * Open a command window (cmd), write down `julia`
+    * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
 2. Adding some packages, typing the following into the `REPL`
     * `using Pkg`
     * `Pkg.add("Revise")`
