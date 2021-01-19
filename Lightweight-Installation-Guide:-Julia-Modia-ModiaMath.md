@@ -3,7 +3,8 @@ The following installation guidelines are for Julia v1.5.2 under Windows 10. If 
 
 These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation.
 
-Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you setting the environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia, and please read the following guidelines carefully. 
+Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
+Please read the following guidelines carefully. 
 
 For further information about ModiaSim project go to https://github.com/ModiaSim .
 
