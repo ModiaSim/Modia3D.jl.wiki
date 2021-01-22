@@ -38,8 +38,8 @@ Downloading, installing and testing packages take some time, so be patient and d
 2. Adding some packages, typing the following into the `REPL`
     * `using Pkg`
     * `Pkg.add("Revise")`
-    * `Pkg.add(path="https://github.com/ModiaSim/ModiaMath.jl.git")`
-    * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl.git")`
+    * `Pkg.add(path="https://github.com/ModiaSim/ModiaMath.jl")`
+    * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl")`
     * `exit()`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
