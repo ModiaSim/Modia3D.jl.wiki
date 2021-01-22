@@ -1,7 +1,7 @@
 # Create your own startup file
 1. Copy the template below
 2. Store the template file under `<path-to-julia-home>\.julia\config\startup.jl`
-3. Adapt the `juliaWorkingDir` variable to your needs (line 5) and save it (be aware of using /)
+3. Create your folder, where you'd like to work. Adapt the `juliaWorkingDir` variable to your needs (line 5) and save it, (be aware of using /)
 4. Whenever Julia is started, this `startup.jl` file is executed.
 
 ```
@@ -10,7 +10,7 @@
 # Users may store their own personal commands in `~/.julia/config/startup.jl`.
 
 # set variable: juliaWorkingDir, be aware of using /
-juliaWorkingDir = "D:/home/.julia/dev"
+juliaWorkingDir = "D:/work/julia"
 
 println("... executing startup file ", @__FILE__)
 println("... Julia package directories: ", DEPOT_PATH)
