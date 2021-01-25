@@ -74,10 +74,13 @@ For further information see https://www.julia-vscode.org/docs/dev/gettingstarted
 
 If you managed to start Julia from command window, which means you installed Julia into a standard location on Mac or Windows, or if the Julia binary is on your `PATH` environment, the Julia VS Codium extension automatically finds your Julia installation. You do not need to configure the extension. Otherwise you have to configure your extension: see https://www.julia-vscode.org/docs/dev/gettingstarted/#Installation-and-Configuration-1
 
-## Running Julia Code with VS Codium
+## Running Julia Code with VS Codium or VS Code
 * Select **File** and then click **Open Folder...** and browse to folder `<path-to-julia-home>/.julia/packages/ModiaMath`
-* Open `~/examples/Simulate_Pendulum.jl` and run it
-* See  https://www.julia-vscode.org/docs/dev/userguide/runningcode/
+* Open `~/examples/Simulate_Pendulum.jl`
+  * Select **View** and then click **Command Palette...** and choose **Julia: Execute File**
+  * If more tabs are opened in your editor the actual file will be executed
+  * You could create a shortcut for that
+* See also https://www.julia-vscode.org/docs/dev/userguide/runningcode/
 
 ## Other editors and IDEs for Julia
 
