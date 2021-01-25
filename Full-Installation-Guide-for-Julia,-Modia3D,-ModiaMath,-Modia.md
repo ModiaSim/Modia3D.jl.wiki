@@ -1,14 +1,14 @@
 # Getting started with Julia, Modia and ModiaMath.
 The following installation guidelines are for Julia v1.5.2 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
-These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation.
+These installation guidelines are a full version, it includes Modia3D, ModiaMath and Modia Packages. Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Further, ModiaMath supports two plotting packages, [Makie](http://makie.juliaplots.org/stable/) and [PyPlot](https://github.com/JuliaPy/PyPlot.jl).
 
 Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
 Please read the following guidelines carefully. 
 
-There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/NeumAn/.julia`. Here 'NeumAn' is my user name, or skip setting the environment variable.
+There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/NeumAn/.julia`. Here 'NeumAn' is my user name, or skip setting the environment variable. Hopefully, this bug will be fixed soon... 
 
-For further information about ModiaSim project go to https://github.com/ModiaSim .
+For further information about ModiaSim project visit https://github.com/ModiaSim .
 
 # Installation and Configuration of Julia, Modia and ModiaMath
 
@@ -16,6 +16,29 @@ For further information about ModiaSim project go to https://github.com/ModiaSim
 You need to define where all Julia packages like ModiaMath and Modia are stored.
 * Create an environment variable called `JULIA_DEPOT_PATH`
     * Set `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` (e.g. `<path-to-julia-home>/.julia = D:/home/.julia`)
+
+## Deciding between plot packages Installing Anaconda Python
+Decide between two plotting packages.
+
+### Use `Makie` for plotting
+* There's nothing to do here. You can skip this step, start with installing the [DLR Visualization Library](https://visualization.ltx.de/)
+* **NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "Makie"` in your startup.jl file afterwards.
+
+### Use `PyPlot` for plotting
+If you want to use `PyPlot` for plotting you have to install Anaconda Python first. It might be a bit tricky running `PyPlot`the first time.
+1. Check if Anaconda is already installed 
+   * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
+2. Download the latest stable version of Anaconda Python, based on the platform you are using
+   * https://www.anaconda.com/
+3. Set an environment variable or add it to the startup.jl file afterwards 
+   * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
+* **NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "PyPlot"` in your startup.jl file afterwards.
+
+## Installing the DLR Visualization Library
+Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulations.
+Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/ .
+1. Set an environment variable or add it to the startup.jl file afterwards
+   * `ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"`
 
 ## Installing Julia
 1. Download the latest stable version of Julia, based on the platform you are using, if available use a portable version from the [Julia](https://julialang.org/downloads/) homepage [https://julialang.org/downloads/](https://julialang.org/downloads/)
@@ -31,7 +54,7 @@ You need to define where all Julia packages like ModiaMath and Modia are stored.
 5. Close Julia window, or type `exit()`
 
 
-## Installing Packages and Configuring Julia Modia / ModiaMath Packages
+## Installing Packages and Configuring Julia Modia3D/ Modia / ModiaMath Packages
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
@@ -39,17 +62,22 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `using Pkg`
     * `Pkg.add("Revise")`
     * `Pkg.add(path="https://github.com/ModiaSim/ModiaMath.jl")`
+    * `Pkg.add(path="https://github.com/ModiaSim/Modia3D.jl")`
     * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl")`
     * `exit()`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl-(Lightweight-Installation)), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
-4. Test ModiaMath and Modia package
+4. Test ModiaMath, Modia3D and Modia packages
     * Open a Julia `REPL`
     * `using ModiaMath`
     * `include("$(ModiaMath.path)/examples/Simulate_Pendulum.jl")`
     * Further tests are available under
         * `include("$(ModiaMath.path)/demos/rundemos.jl")`
+    * `using Modia3D`
+    * `include("$(Modia3D.path)/examples/dynamics/Simulate_DoublePendulumWithDampers.jl")`
+    * Further tests are available under
+        * `include("$(Modia3D.path)/test/runexamples.jl")`
     * `using Modia`
     * `include("$(Modia.ModiaDir)/examples/CurrentController.jl")`
     * `exit()`
