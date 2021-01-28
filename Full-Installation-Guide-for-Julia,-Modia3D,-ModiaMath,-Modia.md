@@ -17,8 +17,8 @@ You need to define where all Julia packages like ModiaMath and Modia are stored.
 * Create an environment variable called `JULIA_DEPOT_PATH`
     * Set `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` (e.g. `<path-to-julia-home>/.julia = D:/home/.julia`)
 
-## Deciding between plot packages Installing Anaconda Python
-Decide between two plotting packages.
+## Deciding between two plot packages
+Decide between two plot packages.
 
 ### Use `Makie` for plotting
 * There's nothing to do here. You can skip this step, start with installing the [DLR Visualization Library](https://visualization.ltx.de/)
@@ -36,7 +36,7 @@ If you want to use `PyPlot` for plotting you have to install Anaconda Python fir
 
 ## Installing the DLR Visualization Library
 Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulations.
-Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/ .
+Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/ . If you don't use the DLR Visualization Library result animation is switched of.
 1. Set an environment variable or add it to the startup.jl file afterwards
    * `ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"`
 
@@ -58,17 +58,20 @@ Download and install the free DLR SimVis Community Edition, e.g. with https://vi
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
-2. Adding some packages, typing the following into the `REPL`
+2. If you want to use `PyPlot` for plotting, you have to deal with the following instructions, otherwise skip this point and go to 3.
+    * Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
+    * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
+3. Adding some packages, typing the following into the `REPL`
     * `using Pkg`
     * `Pkg.add("Revise")`
     * `Pkg.add(path="https://github.com/ModiaSim/ModiaMath.jl")`
     * `Pkg.add(path="https://github.com/ModiaSim/Modia3D.jl")`
     * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl")`
     * `exit()`
-3. Configure Julia with a `startup.jl` file
+4. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl-(Lightweight-Installation)), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
-4. Test ModiaMath, Modia3D and Modia packages
+5. Test ModiaMath, Modia3D and Modia packages
     * Open a Julia `REPL`
     * `using ModiaMath`
     * `include("$(ModiaMath.path)/examples/Simulate_Pendulum.jl")`
@@ -82,14 +85,14 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `include("$(Modia.ModiaDir)/examples/CurrentController.jl")`
     * `exit()`
 
+***
+# Installing an Editor - Configuration of VS Codium
+I recommend you using a portable VS Codium or VS Code version as editor for Julia. VS Codium is a clone of VS Code. It’s identical to VS Code with the single biggest difference that unlike VS Code, VS Codium doesn’t track your usage data.
 
-# Installation and Configuration of VS Codium
-In this course we recommend using a portable VS Codium version as editor for Julia. VS Codium is a clone of VS Code. It’s identical to VS Code with the single biggest difference that unlike VS Code, VS Codium doesn’t track your usage data.
-
-## Installing VS Codium of VS Code
+## Installing VS Codium or VS Code
 For further information see https://vscodium.com/
 * Download VS Codium (Portable) https://portapps.io/app/vscodium-portable/ 
-* Install VS Codium
+* Install VS Codium/Code
 
 
 ## Installing the Julia extension for VS Codium
@@ -111,7 +114,17 @@ If you managed to start Julia from command window, which means you installed Jul
 * See also https://www.julia-vscode.org/docs/dev/userguide/runningcode/
 
 ## Other editors and IDEs for Julia
+VS Code, Jupyter, Juno, Pluto.jl, Vim, Emacs, SublimeText, NotePad++ (see listed editors: [Julia Editors](https://julialang.org/))
 
-Juno, VS Code, Jupyter, Pluto.jl, Vim, Emacs, SublimeText, NotePad++ (see listed editors: [Julia Editors](https://julialang.org/))
+* VS Code (see the above installation guide)
+* Jupyter
+  * If not already done, install Anaconda Python
+  * Open a Julia `REPL` and write
+    * `using Pkg`
+    * `Pkg.add("IJulia")`
+    * `using("IJulia")`
+    * `notebook()` --> opens a Jupyter notebook
+* Juno/Atom
+  * It is a handy editor, but there is no further development progress. Bug fixes are still done.
 
 For further remarks or if you encounter problems, please feel free to contact Andrea Neumayr (andrea.neumayr[at]dlr.de).
