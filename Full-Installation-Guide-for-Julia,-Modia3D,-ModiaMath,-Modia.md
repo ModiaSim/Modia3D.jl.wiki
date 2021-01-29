@@ -1,4 +1,4 @@
-# Getting started with Julia, Modia and ModiaMath.
+# Getting started with Julia, Modia, Modia3D and ModiaMath.
 The following installation guidelines are for Julia v1.5.2 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
 These installation guidelines are a full version, it includes Modia3D, ModiaMath and Modia Packages. Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Further, ModiaMath supports two plotting packages, [Makie](http://makie.juliaplots.org/stable/) and [PyPlot](https://github.com/JuliaPy/PyPlot.jl).
