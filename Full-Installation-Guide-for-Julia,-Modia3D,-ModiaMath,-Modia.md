@@ -117,7 +117,7 @@ If you managed to start Julia from command window, which means you installed Jul
 VS Code, Jupyter, Juno, Pluto.jl, Vim, Emacs, SublimeText, NotePad++ (see listed editors: [Julia Editors](https://julialang.org/))
 
 * VS Code (see the above installation guide)
-* Jupyter
+* Jupyter (see https://github.com/JuliaLang/IJulia.jl)
   * If not already done, install Anaconda Python
   * Open a Julia `REPL` and write
     * `using Pkg`
