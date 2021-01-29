@@ -1,7 +1,7 @@
 # Getting started with Julia, Modia and ModiaMath.
 The following installation guidelines are for Julia v1.5.2 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
-These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation.
+These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation. If you're interested see the [extensive installation guide](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-ModiaMath,-Modia). 
 
 Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
 Please read the following guidelines carefully. 
@@ -43,7 +43,7 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `exit()`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
-    * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl-(Lightweight-Installation)), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
+    * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
 4. Test ModiaMath and Modia package
     * Open a Julia `REPL`
     * `using ModiaMath`
@@ -55,10 +55,11 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `exit()`
 
 
+***
 # Installation and Configuration of VS Codium
 In this course we recommend using a portable VS Codium version as editor for Julia. VS Codium is a clone of VS Code. It’s identical to VS Code with the single biggest difference that unlike VS Code, VS Codium doesn’t track your usage data.
 
-## Installing VS Codium of VS Code
+## Installing VS Codium or VS Code
 For further information see https://vscodium.com/
 * Download VS Codium (Portable) https://portapps.io/app/vscodium-portable/ 
 * Install VS Codium
