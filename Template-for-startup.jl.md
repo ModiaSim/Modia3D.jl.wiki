@@ -1,8 +1,14 @@
 # Create your own startup file
 1. Copy the template below
-2. Store the template file under `<path-to-julia-home>\.julia\config\startup.jl`
-3. Create your folder, where you'd like to work. Adapt the `juliaWorkingDir` variable to your needs (line 5) and save it, (be aware of using /)
-4. Whenever Julia is started, this `startup.jl` file is executed.
+   * Whenever Julia is started, this `startup.jl` file is executed.
+   * Store the template file under `<path-to-julia-home>\.julia\config\startup.jl`
+2. Create your folder, where you'd like to work. 
+   * Adapt the `juliaWorkingDir` variable to your needs (line 5) and save it, (be aware of using /)
+3. Do you want to use Modia3D for 3D simulations and also visualize your results? **Skip this point if you're doing the lightweight installation guide!**
+   * Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/
+   * Set an environment variable or add it to the startup.jl file (remove # in last line of template)
+     * `ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"`
+     * remove # in last line of template, and adapt `<path-to-library>`
 
 ```
 # Julia startup file
@@ -33,4 +39,7 @@ end
 # Package Makie is used for plotting (it's installed at the first time using ModiaMath), other options are PyPlot/Makie/Nothing
 ENV["MODIA_PLOT_PACKAGE"] = "Makie"
 println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
+
+# If you want to use the DLR Visualization Library for visualizing 3D models you need adapt the path to SimVis installation
+# ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"
 ```
