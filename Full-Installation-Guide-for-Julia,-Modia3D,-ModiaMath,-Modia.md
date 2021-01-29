@@ -70,7 +70,7 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `exit()`
 4. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
-    * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl-(Lightweight-Installation)), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
+    * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
 5. Test ModiaMath, Modia3D and Modia packages
     * Open a Julia `REPL`
     * `using ModiaMath`
