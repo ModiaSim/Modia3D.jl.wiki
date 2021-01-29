@@ -7,6 +7,7 @@ Julia might fill up your user profile so be aware by installing Julia under Wind
 Please read the following guidelines carefully. 
 
 There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/NeumAn/.julia`. Here 'NeumAn' is my user name, or skip setting the environment variable.
+If you have problems, take this [Julia 1.5.2 version for Windows 10 win64](https://dlrmax.dlr.de/get/65bd5b95-b1cb-5da1-a0b9-27d10fcbe32d/).
 
 For further information about ModiaSim project go to https://github.com/ModiaSim .
 
