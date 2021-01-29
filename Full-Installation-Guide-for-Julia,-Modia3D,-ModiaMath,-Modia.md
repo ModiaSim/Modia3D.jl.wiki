@@ -10,7 +10,7 @@ There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'
 
 For further information about ModiaSim project visit https://github.com/ModiaSim .
 
-# Installation and Configuration of Julia, Modia and ModiaMath
+# Installation and Configuration of Julia, Modia, Modia3D and ModiaMath
 
 ## Setting an Environment Variable
 You need to define where all Julia packages like ModiaMath and Modia are stored.
