@@ -42,10 +42,12 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `Pkg.add(path="https://github.com/ModiaSim/ModiaPlot.jl#main")`
     * `Pkg.add(path="https://github.com/ModiaSim/ModiaBase.jl#main")`
     * `Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl#main")`
-    *  `Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl#main")`
-`Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl#main")`
-`Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl#main")`
-`Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl#main")`
+    * `Pkg.add("Unitful")`
+    * `Pkg.add("DifferentialEquations")`
+    * `Pkg.add("DataStructures")`
+    * `Pkg.add("Measurements")`
+    * `Pkg.add("MonteCarloMeasurements")`
+    * `Pkg.add("Distributions")`
     * `exit()`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
