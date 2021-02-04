@@ -37,8 +37,8 @@ catch err
 end
 
 # Package Makie is used for plotting (it's installed at the first time using ModiaMath), other options are PyPlot/Makie/Nothing
-ENV["MODIA_PLOT_PACKAGE"] = "Makie"
-println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
+# ENV["MODIA_PLOT_PACKAGE"] = "Makie"
+# println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
 
 # If you want to use the DLR Visualization Library for visualizing 3D models you need adapt the path to SimVis installation
 # ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"
