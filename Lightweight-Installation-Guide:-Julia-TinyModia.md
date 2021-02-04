@@ -48,6 +48,7 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `Pkg.add("Measurements")`
     * `Pkg.add("MonteCarloMeasurements")`
     * `Pkg.add("Distributions")`
+    * `Pkg.build("FFTW")`
     * `exit()`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
