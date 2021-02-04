@@ -39,9 +39,9 @@ Downloading, installing and testing packages take some time, so be patient and d
 2. Adding some packages, typing the following into the `REPL`
     * `using Pkg`
     * `Pkg.add("Revise")`
-    * `Pkg.add(path="https://github.com/ModiaSim/ModiaPlot.jl#main")`
-    * `Pkg.add(path="https://github.com/ModiaSim/ModiaBase.jl#main")`
-    * `Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl#main")`
+    * `Pkg.add(path="https://github.com/ModiaSim/ModiaPlot.jl")`
+    * `Pkg.add(path="https://github.com/ModiaSim/ModiaBase.jl")`
+    * `Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl")`
     * `Pkg.add("Unitful")`
     * `Pkg.add("DifferentialEquations")`
     * `Pkg.add("DataStructures")`
