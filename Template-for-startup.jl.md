@@ -27,6 +27,7 @@ println("... Starting Julia in " * pwd())
 
 # Support revise() in order that code changes are automatically compiled
 # (https://timholy.github.io/Revise.jl/stable/config.html)
+#=
 try
     @eval using Revise
     # Turn on Revise's automatic-evaluation behavior
@@ -35,7 +36,7 @@ try
 catch err
     @warn "... Could not load Revise."
 end
-
+=#
 # Package Makie is used for plotting (it's installed at the first time using ModiaMath), other options are PyPlot/Makie/Nothing
 # ENV["MODIA_PLOT_PACKAGE"] = "Makie"
 # println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
