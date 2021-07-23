@@ -1,4 +1,4 @@
-# Getting started with Julia and TinyModia.
+# Getting started with Julia and Modia.
 The following installation guidelines are for Julia v1.5.2 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
 These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation. If you're interested see the [extensive installation guide](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-ModiaMath,-Modia). 
@@ -11,7 +11,7 @@ If you still have problems, take this [Julia 1.5.2 version for Windows 10 win64]
 
 For further information about ModiaSim project go to https://github.com/ModiaSim .
 
-# Installation and Configuration of Julia and TinyModia 
+# Installation and Configuration of Julia and Modia3D
 
 ## Setting an Environment Variable
 You need to define where all Julia packages like Modia3D and Modia are stored.
@@ -32,7 +32,7 @@ You need to define where all Julia packages like Modia3D and Modia are stored.
 5. Close Julia window, or type `exit()`
 
 
-## Installing Packages and Configuring Julia Modia / TinyModia Packages
+## Installing Packages and Configuring Julia Modia / Modia3D Packages
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
@@ -41,7 +41,7 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `Pkg.add("Revise")`
     * `Pkg.add("ModiaPlot")`
     * `Pkg.add(path="https://github.com/ModiaSim/ModiaBase.jl")`
-    * `Pkg.add(path="https://github.com/ModiaSim/TinyModia.jl")`
+    * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl")`
     * `Pkg.add("Unitful")`
     * `Pkg.add("DifferentialEquations")`
     * `Pkg.add("DataStructures")`
