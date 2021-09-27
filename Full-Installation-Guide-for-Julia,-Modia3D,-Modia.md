@@ -1,19 +1,19 @@
-# Getting started with Julia, Modia, Modia3D and ModiaMath.
-The following installation guidelines are for Julia v1.5.2 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
+# Getting started with Julia, Modia, Modia3D.
+The following installation guidelines are for Julia v1.6.3 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
-These installation guidelines are a full version, it includes Modia3D, ModiaMath and Modia Packages. Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Further, ModiaMath supports two plotting packages, [Makie](http://makie.juliaplots.org/stable/) and [PyPlot](https://github.com/JuliaPy/PyPlot.jl).
+These installation guidelines are a full version, it includes Modia3D and Modia Packages. Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Further, two plotting packages, [Makie](http://makie.juliaplots.org/stable/) and [PyPlot](https://github.com/JuliaPy/PyPlot.jl) are supported.
 
 Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
 Please read the following guidelines carefully. 
 
-There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/NeumAn/.julia`. Here 'NeumAn' is my user name, or skip setting the environment variable. Hopefully, this bug will be fixed soon... 
+There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.6.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/Neumayr/.julia`. Here 'Neumayr' is my user name, or skip setting the environment variable. Hopefully, this bug will be fixed soon... 
 
 For further information about ModiaSim project visit https://github.com/ModiaSim .
 
-# Installation and Configuration of Julia, Modia, Modia3D and ModiaMath
+# Installation and Configuration of Julia, Modia, Modia3D
 
 ## Setting an Environment Variable
-You need to define where all Julia packages like ModiaMath and Modia are stored.
+You need to define where all Julia packages like Modia and Modia3D are stored.
 * Create an environment variable called `JULIA_DEPOT_PATH`
     * Set `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` (e.g. `<path-to-julia-home>/.julia = D:/home/.julia`)
 
@@ -43,7 +43,7 @@ Download and install the free DLR SimVis Community Edition, e.g. with https://vi
 ## Installing Julia
 1. Download the latest stable version of Julia, based on the platform you are using, if available use a portable version from the [Julia](https://julialang.org/downloads/) homepage [https://julialang.org/downloads/](https://julialang.org/downloads/)
 2. Unzip Julia (portable) in your Julia installation directory `<path-to-julia-installation>`
-    * E.g. `<path-to-julia-installation> = D:/software/julia-1.5.2-win64`
+    * E.g. `<path-to-julia-installation> = D:/software/julia-1.6.3`
 3. Add the Julia installation directory to the `PATH` environment variable 
 `PATH = <path-to-julia-installation>\bin`
 4. Test Julia
@@ -53,8 +53,7 @@ Download and install the free DLR SimVis Community Edition, e.g. with https://vi
     * Otherwise open `<path-to-julia-installation>/bin/julia.exe`, if this works go back to step 3
 5. Close Julia window, or type `exit()`
 
-
-## Installing Packages and Configuring Julia Modia3D/ Modia / ModiaMath Packages
+## Installing Packages and Configuring Julia Modia3D/ Modia Packages
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
@@ -62,27 +61,32 @@ Downloading, installing and testing packages take some time, so be patient and d
     * Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
     * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
 3. Adding some packages, typing the following into the `REPL`
-    * `using Pkg`
-    * `Pkg.add("Revise")`
-    * `Pkg.add(path="https://github.com/ModiaSim/ModiaMath.jl")`
-    * `Pkg.add(path="https://github.com/ModiaSim/Modia3D.jl")`
-    * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl")`
-    * `exit()`
+    * Do you want to use Modia3D with Modia?
+      * `] add Revise, ModiaBase, ModiaLang, Modia, Modia3D`
+    * Do you want to use Modia3D without Modia?
+      * `] add Revise, ModiaLang, Modia3D`
+    * Furthermore, one or more of the following packages should be installed in order to be able to generate plots:
+      * `] add ModiaPlot_PyPlot`      --> if plotting with PyPlot desired
+      * `] add ModiaPlot_GLMakie`     -- if plotting with GLMakie desired
+      * `] add ModiaPlot_WGLMakie`    -- if plotting with WGLMakie desired
+      * `] add ModiaPlot_CairoMakie`  -- if plotting with CairoMakie desired
+    * It is recommended to also add the following packages, in order that all tests and examples can be executed in your standard environment:
+      * `] add Measurements, MonteCarloMeasurements, Distributions`
+    * Further packages are needed (list might not be complete):
+      * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
+    * Do you want to develop your own package?
+      * `] dev "path-to-my-package"` 
 4. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
-5. Test ModiaMath, Modia3D and Modia packages
+5. Test Modia3D and Modia packages
     * Open a Julia `REPL`
-    * `using ModiaMath`
-    * `include("$(ModiaMath.path)/examples/Simulate_Pendulum.jl")`
-    * Further tests are available under
-        * `include("$(ModiaMath.path)/demos/rundemos.jl")`
     * `using Modia3D`
-    * `include("$(Modia3D.path)/examples/dynamics/Simulate_DoublePendulumWithDampers.jl")`
+    * `include("$(Modia3D.path)/test/Tutorial/BouncingSphere.jl")`
     * Further tests are available under
-        * `include("$(Modia3D.path)/test/runexamples.jl")`
+        * `include("$(Modia3D.path)/test/runtests.jl")`
     * `using Modia`
-    * `include("$(Modia.ModiaDir)/examples/CurrentController.jl")`
+    * `include("$(Modia.path)/examples/FilterCircuit.jl")`
     * `exit()`
 
 ***
@@ -106,8 +110,8 @@ For further information see https://www.julia-vscode.org/docs/dev/gettingstarted
 If you managed to start Julia from command window, which means you installed Julia into a standard location on Mac or Windows, or if the Julia binary is on your `PATH` environment, the Julia VS Codium extension automatically finds your Julia installation. You do not need to configure the extension. Otherwise you have to configure your extension: see https://www.julia-vscode.org/docs/dev/gettingstarted/#Installation-and-Configuration-1
 
 ## Running Julia Code with VS Codium or VS Code
-* Select **File** and then click **Open Folder...** and browse to folder `<path-to-julia-home>/.julia/packages/ModiaMath`
-* Open `~/examples/Simulate_Pendulum.jl`
+* Select **File** and then click **Open Folder...** and browse to folder `<path-to-julia-home>/.julia/packages/Modia3D`
+* Open `~/test/Tutorial/BouncingSphere.jl`
   * Select **View** and then click **Command Palette...** and choose **Julia: Execute File**
   * If more tabs are opened in your editor the actual file will be executed
   * You could create a shortcut for that
