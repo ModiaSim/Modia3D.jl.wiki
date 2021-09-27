@@ -1,12 +1,12 @@
 # Getting started with Julia and Modia.
-The following installation guidelines are for Julia v1.5.2 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
+The following installation guidelines are for Julia v1.6.3 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
-These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation. If you're interested see the [extensive installation guide](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-ModiaMath,-Modia). 
+These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation. If you're interested see the [extensive installation guide](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia). 
 
 Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
 Please read the following guidelines carefully. 
 
-There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/NeumAn/.julia`. Here 'NeumAn' is my user name, or skip setting the environment variable.
+There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/Neumayr/.julia`. Here 'Neumayr' is my user name, or skip setting the environment variable.
 If you still have problems, take this [Julia 1.5.2 version for Windows 10 win64](https://dlrmax.dlr.de/get/65bd5b95-b1cb-5da1-a0b9-27d10fcbe32d/).
 
 For further information about ModiaSim project go to https://github.com/ModiaSim .
@@ -21,7 +21,7 @@ You need to define where all Julia packages like Modia3D and Modia are stored.
 ## Installing Julia
 1. Download the latest stable version of Julia, based on the platform you are using, if available use a portable version from the [Julia](https://julialang.org/downloads/) homepage [https://julialang.org/downloads/](https://julialang.org/downloads/)
 2. Unzip Julia (portable) in your Julia installation directory `<path-to-julia-installation>`
-    * E.g. `<path-to-julia-installation> = D:/software/julia-1.5.2-win64`
+    * E.g. `<path-to-julia-installation> = D:/software/julia-1.6.3`
 3. Add the Julia installation directory to the `PATH` environment variable 
 `PATH = <path-to-julia-installation>\bin`
 4. Test Julia
@@ -37,19 +37,9 @@ Downloading, installing and testing packages take some time, so be patient and d
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
 2. Adding some packages, typing the following into the `REPL`
-    * `using Pkg`
-    * `Pkg.add("Revise")`
-    * `Pkg.add("ModiaPlot")`
-    * `Pkg.add(path="https://github.com/ModiaSim/ModiaBase.jl")`
-    * `Pkg.add(path="https://github.com/ModiaSim/Modia.jl")`
-    * `Pkg.add("Unitful")`
-    * `Pkg.add("DifferentialEquations")`
-    * `Pkg.add("DataStructures")`
-    * `Pkg.add("Measurements")`
-    * `Pkg.add("MonteCarloMeasurements")`
-    * `Pkg.add("Distributions")`
-    * `Pkg.build("FFTW")`
-    * `exit()`
+    * `] add Revise, ModiaBase, ModiaLang, Modia, Modia3D`
+    * `] add Measurements, MonteCarloMeasurements, Distributions`
+    * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
