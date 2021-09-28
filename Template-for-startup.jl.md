@@ -28,18 +28,33 @@ println("... Starting Julia in " * pwd())
 # Support revise() in order that code changes are automatically compiled
 # (https://timholy.github.io/Revise.jl/stable/config.html)
 #=
-try
-    @eval using Revise
-    # Turn on Revise's automatic-evaluation behavior
-    Revise.async_steal_repl_backend()
-    println("... Revise started")
-catch err
-    @warn "... Could not load Revise."
+atreplinit() do repl
+    @async try
+        sleep(0.1)
+        @eval using Revise
+        @async Revise.wait_steal_repl_backend()
+    catch
+        @warn("Could not load Revise.")
+    end
 end
 =#
-# Package Makie is used for plotting (it's installed at the first time using ModiaMath), other options are PyPlot/Makie/Nothing
-# ENV["MODIA_PLOT_PACKAGE"] = "Makie"
-# println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
+### Plotting ###
+# Options are PyPlot/Makie/Nothing
+# Choose Makie
+#=
+ENV["MODIA_PLOT_PACKAGE"] = "Makie"
+ENV["MODIA_PLOT"] = ENV["MODIA_PLOT_PACKAGE"]
+println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
+=#
+
+# Choose PyPlot
+#=
+ENV["PYTHON"] = ""
+ENV["CONDA_JL_USE_MINIFORGE"] = "1"
+ENV["MODIA_PLOT_PACKAGE"] = "PyPlot"
+ENV["MODIA_PLOT"] = ENV["MODIA_PLOT_PACKAGE"]
+println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
+=#
 
 # If you want to use the DLR Visualization Library for visualizing 3D models you need adapt the path to SimVis installation
 # ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"
