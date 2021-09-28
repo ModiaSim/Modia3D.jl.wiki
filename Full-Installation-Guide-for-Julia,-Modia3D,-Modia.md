@@ -21,18 +21,23 @@ You need to define where all Julia packages like Modia and Modia3D are stored.
 Decide between two plot packages.
 
 ### Use `Makie` for plotting
-* There's nothing to do here. You can skip this step, start with installing the [DLR Visualization Library](https://visualization.ltx.de/)
-* **NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "Makie"` in your startup.jl file afterwards.
+**NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "Makie"` in your startup.jl file afterwards.
 
 ### Use `PyPlot` for plotting
-If you want to use `PyPlot` for plotting you have to install Anaconda Python first. It might be a bit tricky running `PyPlot`the first time.
-1. Check if Anaconda is already installed 
-   * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
-2. Download the latest stable version of Anaconda Python, based on the platform you are using
-   * https://www.anaconda.com/
-3. Set an environment variable or add it to the startup.jl file afterwards 
-   * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
-* **NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "PyPlot"` in your startup.jl file afterwards.
+**NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "PyPlot"` in your startup.jl file afterwards.
+It might be a bit tricky running `PyPlot`the first time. There are two ways of using `PyPlot`:
+1. Install/use your own Anacondy Python distribution.
+   1. Check if Anaconda Python is already installed 
+      * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
+   2. Download the latest stable version of Anaconda Python, based on the platform you are using
+      * https://www.anaconda.com/
+   3. Set an environment variable or add it to the startup.jl file afterwards 
+      * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
+2. Use the Python distribution delivered with Julia.
+   1. Add the following environment variables to your startup.jl file.
+      * `ENV["PYTHON"] = ""`
+      * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
+
 
 ## Installing the DLR Visualization Library
 Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulations.
