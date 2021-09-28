@@ -6,8 +6,6 @@ These installation guidelines are a full version, it includes Modia3D and Modia 
 Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
 Please read the following guidelines carefully. 
 
-There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/Neumayr/.julia`. Here 'Neumayr' is my user name, or skip setting the environment variable. Hopefully, this bug will be fixed soon... 
-
 For further information about ModiaSim project visit https://github.com/ModiaSim .
 
 # Installation and Configuration of Julia, Modia, Modia3D
@@ -117,26 +115,26 @@ Downloading, installing and testing packages take some time, so be patient and d
 6. **Congratulations!!** 🥇 👍 
 
 ***
-# Installing an Editor - Configuration of VS Codium
-I recommend you using a portable VS Codium or VS Code version as editor for Julia. VS Codium is a clone of VS Code. It’s identical to VS Code with the single biggest difference that unlike VS Code, VS Codium doesn’t track your usage data.
+# Installing an Editor - Configuration of VS Codium/VS Code
+We recommend you using a portable VS Codium or VS Code version as editor for Julia. VS Codium is a clone of VS Code. It’s identical to VS Code with the single biggest difference that unlike VS Code, VS Codium doesn’t track your usage data.
 
-## Installing VS Codium or VS Code
+## Installing VS Codium/VS Code
 For further information see https://vscodium.com/
 * Download VS Codium (Portable) https://portapps.io/app/vscodium-portable/ 
-* Install VS Codium/Code
+* Install VS Codium/VS Code
 
 
-## Installing the Julia extension for VS Codium
+## Installing the Julia extension for VS Codium/VS Code
 For further information see https://www.julia-vscode.org/docs/dev/gettingstarted/#Installation-and-Configuration-1
 * Start or open VS Codium `<path-to-VSCodium>\vscodium-portable.exe`
 * Select **View** and then click **Extensions** to open Extension View. 
 * Enter the term `julia` in the marketplace search box. Click the green **Install** button to download the extension. 
 
-**NOTE**: It is recommended that you restart VS Codium after installation.
+**NOTE**: It is recommended that you restart VS Codium/VS Code after installation.
 
 If you managed to start Julia from command window, which means you installed Julia into a standard location on Mac or Windows, or if the Julia binary is on your `PATH` environment, the Julia VS Codium extension automatically finds your Julia installation. You do not need to configure the extension. Otherwise you have to configure your extension: see https://www.julia-vscode.org/docs/dev/gettingstarted/#Installation-and-Configuration-1
 
-## Running Julia Code with VS Codium or VS Code
+## Running Julia Code with VS Codium/VS Code
 * Select **File** and then click **Open Folder...** and browse to folder `<path-to-julia-home>/.julia/packages/Modia3D`
 * Open `~/test/Tutorial/BouncingSphere.jl`
   * Select **View** and then click **Command Palette...** and choose **Julia: Execute File**
@@ -151,8 +149,7 @@ VS Code, Jupyter, Juno, Pluto.jl, Vim, Emacs, SublimeText, NotePad++ (see listed
 * Jupyter (see https://github.com/JuliaLang/IJulia.jl)
   * If not already done, install Anaconda Python
   * Open a Julia `REPL` and write
-    * `using Pkg`
-    * `Pkg.add("IJulia")`
+    * `] add IJulia`
     * `using("IJulia")`
     * `notebook()` --> opens a Jupyter notebook
 * Juno/Atom
