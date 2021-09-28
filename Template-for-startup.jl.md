@@ -25,7 +25,8 @@ println("... Julia package directories: ", DEPOT_PATH)
 cd(juliaWorkingDir)
 println("... Starting Julia in " * pwd())
 
-# Support revise() in order that code changes are automatically compiled
+# Use revise() in order that code changes are automatically compiled
+# make sure you ] add Revise and remove #= =#
 # (https://timholy.github.io/Revise.jl/stable/config.html)
 #=
 atreplinit() do repl
@@ -40,14 +41,16 @@ end
 =#
 ### Plotting ###
 # Options are PyPlot/Makie/Nothing
-# Choose Makie
+# Use Makie (remove #= =#)
+# make sure you ] add ModiaPlot_GLMakie
 #=
 ENV["MODIA_PLOT_PACKAGE"] = "Makie"
 ENV["MODIA_PLOT"] = ENV["MODIA_PLOT_PACKAGE"]
 println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
 =#
 
-# Choose PyPlot
+# Use PyPlot (remove #= =#)
+# make sure you ] add ModiaPlot_PyPlot
 #=
 ENV["PYTHON"] = ""
 ENV["CONDA_JL_USE_MINIFORGE"] = "1"
@@ -56,6 +59,6 @@ ENV["MODIA_PLOT"] = ENV["MODIA_PLOT_PACKAGE"]
 println("... ENV[\"MODIA_PLOT_PACKAGE\"] = \"", ENV["MODIA_PLOT_PACKAGE"], "\"")
 =#
 
-# If you want to use the DLR Visualization Library for visualizing 3D models you need adapt the path to SimVis installation
+# Use the DLR Visualization Library for visualizing 3D models, adapt the path to SimVis installation and remove #
 # ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"
 ```
