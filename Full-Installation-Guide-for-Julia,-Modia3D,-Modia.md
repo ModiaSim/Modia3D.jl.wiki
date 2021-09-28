@@ -42,7 +42,7 @@ Downloading, installing and testing packages take some time, so be patient and d
       * `] add Measurements, MonteCarloMeasurements, Distributions`
     * Further packages are needed (list might not be complete):
       * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
-    * Go to: [Choose between several plot packages](@ref): one or more of the following packages should be installed.
+    * Go to: [Choose between several plot packages](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-between-several-plot-packages): one or more of the following packages should be installed.
       * `] add ModiaPlot_GLMakie`     
          * **NOTE**: Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
       * `] add ModiaPlot_WGLMakie`    
@@ -57,7 +57,7 @@ Downloading, installing and testing packages take some time, so be patient and d
 3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
-4. Go to: [Choose a 3D renderer](@ref)
+4. Go to: [Choose a 3D renderer](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-a-3d-renderer)
 5. Test Modia3D and Modia packages
     * Open a Julia `REPL`
     * `using Modia3D`
@@ -94,11 +94,11 @@ It might be a bit tricky running `PyPlot`the first time. Please, follow instruct
 
 There are two ways of using `PyPlot`:
 
-1a. Use the Python distribution delivered with Julia. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
-      * `ENV["PYTHON"] = ""`
-      * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
+* a: Use the Python distribution delivered with Julia. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
+   * `ENV["PYTHON"] = ""`
+   * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
 
-1b. Install/use your own Anacondy Python distribution.
+* b: Install/use your own Anacondy Python distribution.
    * Check if Anaconda Python is already installed 
       * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
    * Download the latest stable version of Anaconda Python, based on the platform you are using
@@ -106,7 +106,7 @@ There are two ways of using `PyPlot`:
    * Set an environment variable or add it to the startup.jl file afterwards 
       * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
 
-2. Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
+* Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
     * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
 
 **NOTE**: You have to choose `ENV["MODIA_PLOT"] = "PyPlot"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
