@@ -6,7 +6,7 @@ These installation guidelines are a full version, it includes Modia3D and Modia 
 Julia might fill up your user profile so be aware by installing Julia under Windows. We'd recommend you creating a new environment variable `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` **before** installing Julia. How to set an environment variable under Windows 10 is explained [here](https://www.techjunkie.com/environment-variables-windows-10/). A path should not contain a whitespace.
 Please read the following guidelines carefully. 
 
-There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.6.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/Neumayr/.julia`. Here 'Neumayr' is my user name, or skip setting the environment variable. Hopefully, this bug will be fixed soon... 
+There is a known [issue ](https://github.com/JuliaLang/julia/issues/38411), you'd might encounter problems during installation of Julia v1.5.3 under Windows 10. It might help setting `JULIA_DEPOT_PATH = C:/Users/Neumayr/.julia`. Here 'Neumayr' is my user name, or skip setting the environment variable. Hopefully, this bug will be fixed soon... 
 
 For further information about ModiaSim project visit https://github.com/ModiaSim .
 
@@ -18,28 +18,43 @@ You need to define where all Julia packages like Modia and Modia3D are stored.
     * Set `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` (e.g. `<path-to-julia-home>/.julia = D:/home/.julia`)
 
 ## Deciding between two plot packages
-Decide between two plot packages.
+Decide between two plot packages. For getting started it might be easier to start with one of the Makie packages.
 
-### Use `Makie` for plotting
-**NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "Makie"` in your startup.jl file afterwards.
+### Use [Makie](http://makie.juliaplots.org/stable/) for plotting
+It depends on which package you install later.
 
-### Use `PyPlot` for plotting
-**NOTE**: You have to choose `ENV["MODIA_PLOT_PACKAGE"] = "PyPlot"` in your startup.jl file afterwards.
-It might be a bit tricky running `PyPlot`the first time. There are two ways of using `PyPlot`:
-1. Install/use your own Anacondy Python distribution.
+If you install `ModiaPlot_GLMakie` set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
+
+If you install `ModiaPlot_WGLMakie` set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
+
+If you install `ModiaPlot_CairoMakie` set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
+
+### Use [PyPlot](https://github.com/JuliaPy/PyPlot.jl) for plotting
+It might be a bit tricky running `PyPlot`the first time. Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way 
+
+There are two ways of using `PyPlot`:
+1. Use the Python distribution delivered with Julia.
+   1. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
+      * `ENV["PYTHON"] = ""`
+      * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
+
+2. Install/use your own Anacondy Python distribution.
    1. Check if Anaconda Python is already installed 
       * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
    2. Download the latest stable version of Anaconda Python, based on the platform you are using
       * https://www.anaconda.com/
    3. Set an environment variable or add it to the startup.jl file afterwards 
       * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
-2. Use the Python distribution delivered with Julia.
-   1. Add the following environment variables to your startup.jl file.
-      * `ENV["PYTHON"] = ""`
-      * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
+
+**NOTE**: You have to choose `ENV["MODIA_PLOT"] = "PyPlot"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
 
 
-## Installing the DLR Visualization Library
+## Choose a 3D renderer
+
+### [Three.js](https://threejs.org/)
+Modia3D animation can be exported in threejs-json-format and then imported in the open source web app [threejs.org](https://threejs.org/editor/) and use all the features of threejs, for example to export in the widely used glb format (= the binary version of the glTF format) and use any glb-viewer (for example 3D-Viewer of Windows 10).
+
+### The [DLR Visualization Library](https://visualization.ltx.de/)
 Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulations.
 Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/ . If you don't use the DLR Visualization Library result animation is switched of.
 1. Set an environment variable or add it to the startup.jl file afterwards
@@ -66,19 +81,25 @@ Downloading, installing and testing packages take some time, so be patient and d
     * Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
     * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
 3. Adding some packages, typing the following into the `REPL`
+    * `] add Revise`
     * Do you want to use Modia3D with Modia?
-      * `] add Revise, ModiaBase, ModiaLang, Modia, Modia3D`
+      * `] add ModiaBase, ModiaLang, Modia, Modia3D`
     * Do you want to use Modia3D without Modia?
-      * `] add Revise, ModiaLang, Modia3D`
-    * Furthermore, one or more of the following packages should be installed in order to be able to generate plots:
-      * `] add ModiaPlot_PyPlot`      --> if plotting with PyPlot desired
-      * `] add ModiaPlot_GLMakie`     -- if plotting with GLMakie desired
-      * `] add ModiaPlot_WGLMakie`    -- if plotting with WGLMakie desired
-      * `] add ModiaPlot_CairoMakie`  -- if plotting with CairoMakie desired
-    * It is recommended to also add the following packages, in order that all tests and examples can be executed in your standard environment:
+      * `] add ModiaLang, Modia3D`
+    * It is recommended to also add the following packages, in order that all tests and examples can be executed in your standard environment.
       * `] add Measurements, MonteCarloMeasurements, Distributions`
     * Further packages are needed (list might not be complete):
       * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
+    * Choose a plot package: one or more of the following packages should be installed.
+      * `] add ModiaPlot_GLMakie`     
+         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+      * `] add ModiaPlot_WGLMakie`    
+         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+      * `] add ModiaPlot_CairoMakie`  
+         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "CairoMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+      * `] add ModiaPlot_PyPlot`      
+         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "PyPlot"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+
     * Do you want to develop your own package?
       * `] dev "path-to-my-package"` 
 4. Configure Julia with a `startup.jl` file
@@ -93,6 +114,7 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `using Modia`
     * `include("$(Modia.path)/examples/FilterCircuit.jl")`
     * `exit()`
+6. **Congratulations!!** 🥇 👍 
 
 ***
 # Installing an Editor - Configuration of VS Codium
