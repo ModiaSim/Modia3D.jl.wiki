@@ -15,49 +15,6 @@ You need to define where all Julia packages like Modia and Modia3D are stored.
 * Create an environment variable called `JULIA_DEPOT_PATH`
     * Set `JULIA_DEPOT_PATH = <path-to-julia-home>/.julia` (e.g. `<path-to-julia-home>/.julia = D:/home/.julia`)
 
-## Deciding between two plot packages
-Decide between two plot packages. For getting started it might be easier to start with one of the Makie packages.
-
-### Use [Makie](http://makie.juliaplots.org/stable/) for plotting
-It depends on which package you install later.
-
-If you install `ModiaPlot_GLMakie` set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
-
-If you install `ModiaPlot_WGLMakie` set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
-
-If you install `ModiaPlot_CairoMakie` set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
-
-### Use [PyPlot](https://github.com/JuliaPy/PyPlot.jl) for plotting
-It might be a bit tricky running `PyPlot`the first time. Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way 
-
-There are two ways of using `PyPlot`:
-1. Use the Python distribution delivered with Julia.
-   1. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
-      * `ENV["PYTHON"] = ""`
-      * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
-
-2. Install/use your own Anacondy Python distribution.
-   1. Check if Anaconda Python is already installed 
-      * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
-   2. Download the latest stable version of Anaconda Python, based on the platform you are using
-      * https://www.anaconda.com/
-   3. Set an environment variable or add it to the startup.jl file afterwards 
-      * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
-
-**NOTE**: You have to choose `ENV["MODIA_PLOT"] = "PyPlot"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
-
-
-## Choose a 3D renderer
-
-### [Three.js](https://threejs.org/)
-Modia3D animation can be exported in threejs-json-format and then imported in the open source web app [threejs.org](https://threejs.org/editor/) and use all the features of threejs, for example to export in the widely used glb format (= the binary version of the glTF format) and use any glb-viewer (for example 3D-Viewer of Windows 10).
-
-### The [DLR Visualization Library](https://visualization.ltx.de/)
-Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulations.
-Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/ . If you don't use the DLR Visualization Library result animation is switched of.
-1. Set an environment variable or add it to the startup.jl file afterwards
-   * `ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"`
-
 ## Installing Julia
 1. Download the latest stable version of Julia, based on the platform you are using, if available use a portable version from the [Julia](https://julialang.org/downloads/) homepage [https://julialang.org/downloads/](https://julialang.org/downloads/)
 2. Unzip Julia (portable) in your Julia installation directory `<path-to-julia-installation>`
@@ -75,10 +32,7 @@ Download and install the free DLR SimVis Community Edition, e.g. with https://vi
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
-2. If you want to use `PyPlot` for plotting, you have to deal with the following instructions, otherwise skip this point and go to 3.
-    * Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
-    * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
-3. Adding some packages, typing the following into the `REPL`
+2. Adding some packages, typing the following into the `REPL`
     * `] add Revise`
     * Do you want to use Modia3D with Modia?
       * `] add ModiaBase, ModiaLang, Modia, Modia3D`
@@ -88,7 +42,7 @@ Downloading, installing and testing packages take some time, so be patient and d
       * `] add Measurements, MonteCarloMeasurements, Distributions`
     * Further packages are needed (list might not be complete):
       * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
-    * Choose a plot package: one or more of the following packages should be installed.
+    * Go to: [Choose between several plot packages](@ref): one or more of the following packages should be installed.
       * `] add ModiaPlot_GLMakie`     
          * **NOTE**: Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
       * `] add ModiaPlot_WGLMakie`    
@@ -100,9 +54,10 @@ Downloading, installing and testing packages take some time, so be patient and d
 
     * Do you want to develop your own package?
       * `] dev "path-to-my-package"` 
-4. Configure Julia with a `startup.jl` file
+3. Configure Julia with a `startup.jl` file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
+4. Go to: [Choose a 3D renderer](@ref)
 5. Test Modia3D and Modia packages
     * Open a Julia `REPL`
     * `using Modia3D`
@@ -113,6 +68,61 @@ Downloading, installing and testing packages take some time, so be patient and d
     * `include("$(Modia.path)/examples/FilterCircuit.jl")`
     * `exit()`
 6. **Congratulations!!** 🥇 👍 
+
+
+## Choose between several plot packages
+Modia offers an interface to several plot packages. For getting started it might be easier to start with one of the [Makie](http://makie.juliaplots.org/stable/) packages.
+
+| Environment option | Modia package | Description |
+|:---|:--------------|:---|
+|"[GLMakie](https://github.com/JuliaPlots/GLMakie.jl)"| [ModiaPlot_GLMakie](https://github.com/ModiaSim/ModiaPlot_GLMakie.jl) | interactive plots in an OpenGL window |
+|"[WGLMakie](https://github.com/JuliaPlots/WGLMakie.jl)"| [ModiaPlot_WGLMakie](https://github.com/ModiaSim/ModiaPlot_WGLMakie.jl) | interactive plots in a browser window |
+|"[CairoMakie](https://github.com/JuliaPlots/CairoMakie.jl)"| [ModiaPlot_CairoMakie](https://github.com/ModiaSim/ModiaPlot_CairoMakie.jl) | static plots on file with publication quality |
+|"[PyPlot](https://github.com/JuliaPy/PyPlot.jl)"| [ModiaPlot_PyPlot](https://github.com/ModiaSim/ModiaPlot_PyPlot.jl) | plots with Matplotlib from Python |
+|"NoPlot"| | all `plot(...)` calls are ignored |
+|"SilentNoPlot"| | like "NoPlot" without messages |
+
+
+### Use a [Makie](http://makie.juliaplots.org/stable/) package for plotting
+Let's say you want to use `"GLMakie"` (for the other Makie packages it works equivalent).
+1. Open a Julia `REPL`
+   * `] add ModiaPlot_GLMakie`
+2. Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+
+### Use [PyPlot](https://github.com/JuliaPy/PyPlot.jl) for plotting
+It might be a bit tricky running `PyPlot`the first time. Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way 
+
+There are two ways of using `PyPlot`:
+
+1a. Use the Python distribution delivered with Julia. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
+      * `ENV["PYTHON"] = ""`
+      * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
+
+1b. Install/use your own Anacondy Python distribution.
+   * Check if Anaconda Python is already installed 
+      * **Remark**: Do not use the Anaconda installation from Visual Studio in `C:\Program Files (x86)\Microsoft Visual Studio\Shared\Anaconda3_64`
+   * Download the latest stable version of Anaconda Python, based on the platform you are using
+      * https://www.anaconda.com/
+   * Set an environment variable or add it to the startup.jl file afterwards 
+      * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
+
+2. Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
+    * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
+
+**NOTE**: You have to choose `ENV["MODIA_PLOT"] = "PyPlot"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl) afterwards.
+
+
+## Choose a 3D renderer
+
+### [Three.js](https://threejs.org/)
+Modia3D animation can be exported in threejs-json-format and then imported in the open source web app [threejs.org](https://threejs.org/editor/) and use all the features of threejs, for example to export in the widely used glb format (= the binary version of the glTF format) and use any glb-viewer (for example 3D-Viewer of Windows 10).
+
+### The [DLR Visualization Library](https://visualization.ltx.de/)
+Modia3D uses the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulations.
+Download and install the free DLR SimVis Community Edition, e.g. with https://visualization.ltx.de/ . If you don't use the DLR Visualization Library result animation is switched of.
+* Set an environment variable or add it to the startup.jl file afterwards
+   * `ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"`
+   * Make sure that the SimVis executable under this directory has execution rights. For example in Linux with command: `chmod ug+x <path-to-library>/Visualization/Extras/SimVis/linux/SimVis`
 
 ***
 # Installing an Editor - Configuration of VS Codium/VS Code
