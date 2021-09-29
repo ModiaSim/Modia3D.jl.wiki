@@ -139,7 +139,7 @@ If you managed to start Julia from command window, which means you installed Jul
 
 ## Running Julia Code with VS Codium/VS Code
 * Select **File** and then click **Open Folder...** and browse to folder `<path-to-julia-home>/.julia/packages/Modia3D`
-* Open `~/test/Tutorial/BouncingSphere.jl`
+* Open `~/Modia3D/test/Tutorial/Pendulum1.jl`
   * Select **View** and then click **Command Palette...** and choose **Julia: Execute File**
   * If more tabs are opened in your editor the actual file will be executed
   * You could create a shortcut for that
