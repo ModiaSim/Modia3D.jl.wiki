@@ -33,18 +33,18 @@ You need to define where all Julia packages like Modia3D and Modia are stored.
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
-2. Adding some packages, typing the following into the `REPL`
+2. Adding some packages, typing the following into the `REPL` 
     * `] add Revise, ModiaBase, ModiaLang, Modia, Modia3D`
     * `] add Measurements, MonteCarloMeasurements, Distributions`
     * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
-    * Choose a plot package: one or more of the following packages should be installed.
+    * [Choose between several plot packages](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-between-several-plot-packages): one or more of the following packages should be installed.
       * `] add ModiaPlot_GLMakie`     
          * **NOTE**: Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
       * `] add ModiaPlot_WGLMakie`    
          * **NOTE**: Set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
       * `] add ModiaPlot_CairoMakie`  
          * **NOTE**: Set: `ENV["MODIA_PLOT"] = "CairoMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
-3. Configure Julia with a `startup.jl` file
+3. Configure Julia with a startup.jl file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
 4. Test Modia3D and Modia packages
