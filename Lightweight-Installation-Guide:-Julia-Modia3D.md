@@ -34,7 +34,7 @@ Downloading, installing and testing packages take some time, so be patient and d
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
 2. Adding some packages, typing the following into the `REPL` 
-    * `] add Revise, ModiaBase, ModiaLang, Modia, Modia3D`
+    * `] add Revise, Modia, Modia3D`
     * `] add Measurements, MonteCarloMeasurements, Distributions`
     * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
     * [Choose between several plot packages](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-between-several-plot-packages): one or more of the following packages should be installed.
