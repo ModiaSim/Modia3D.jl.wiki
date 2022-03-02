@@ -34,10 +34,8 @@ Downloading, installing and testing packages take some time, so be patient and d
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
 2. Adding some packages, typing the following into the `REPL`
     * `] add Revise`
-    * Do you want to use Modia3D with Modia?
-      * `] add ModiaBase, ModiaLang, Modia, Modia3D`
-    * Do you want to use Modia3D without Modia?
-      * `] add ModiaLang, Modia3D`
+    * Do you want to use Modia3D?
+      * `] add Modia3D
     * It is recommended to also add the following packages, in order that all tests and examples can be executed in your standard environment.
       * `] add Measurements, MonteCarloMeasurements, Distributions`
     * Further packages are needed (list might not be complete):
