@@ -86,11 +86,9 @@ Let's say you'd like to use `"GLMakie"`, for the other Makie packages it works e
 ### Use [PyPlot](https://github.com/JuliaPy/PyPlot.jl) for plotting
 It might be a bit tricky running `PyPlot`the first time. 
 
-There are two ways of using `PyPlot`:
-
 1. Open a Julia `REPL`
    * `] add SignalTablesInterface_PyPlot`
-2.
+2. There are two ways of using `PyPlot`:
 * a: Use the Python distribution delivered with Julia. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
    * `ENV["PYTHON"] = ""`
    * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
