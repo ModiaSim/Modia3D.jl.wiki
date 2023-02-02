@@ -69,10 +69,10 @@ Modia offers an interface to several plot packages. For getting started it might
 
 | Environment option | Modia package | Description |
 |:---|:--------------|:---|
-|"[GLMakie](https://github.com/JuliaPlots/GLMakie.jl)"| [ModiaPlot_GLMakie](https://github.com/ModiaSim/ModiaPlot_GLMakie.jl) | interactive plots in an OpenGL window |
-|"[WGLMakie](https://github.com/JuliaPlots/WGLMakie.jl)"| [ModiaPlot_WGLMakie](https://github.com/ModiaSim/ModiaPlot_WGLMakie.jl) | interactive plots in a browser window |
-|"[CairoMakie](https://github.com/JuliaPlots/CairoMakie.jl)"| [ModiaPlot_CairoMakie](https://github.com/ModiaSim/ModiaPlot_CairoMakie.jl) | static plots on file with publication quality |
-|"[PyPlot](https://github.com/JuliaPy/PyPlot.jl)"| [ModiaPlot_PyPlot](https://github.com/ModiaSim/ModiaPlot_PyPlot.jl) | plots with Matplotlib from Python |
+|"[GLMakie](https://github.com/JuliaPlots/GLMakie.jl)"| [SignalTablesInterface_GLMakie](https://github.com/ModiaSim/SignalTablesInterface_GLMakie.jl) | interactive plots in an OpenGL window |
+|"[WGLMakie](https://github.com/JuliaPlots/WGLMakie.jl)"| [SignalTablesInterface_WGLMakie](https://github.com/ModiaSim/SignalTablesInterface_WGLMakie.jl) | interactive plots in a browser window |
+|"[CairoMakie](https://github.com/JuliaPlots/CairoMakie.jl)"| [SignalTablesInterface_CairoMakie](https://github.com/ModiaSim/SignalTablesInterface_CairoMakie.jl) | static plots on file with publication quality |
+|"[PyPlot](https://github.com/JuliaPy/PyPlot.jl)"| [SignalTablesInterface_PyPlot](https://github.com/ModiaSim/SignalTablesInterface_PyPlot.jl) | plots with Matplotlib from Python |
 |"NoPlot"| | all `plot(...)` calls are ignored |
 |"SilentNoPlot"| | like "NoPlot" without messages |
 
