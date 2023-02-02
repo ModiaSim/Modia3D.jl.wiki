@@ -8,8 +8,8 @@ This startup template defines how Julia is started. Each time you change somethi
    * Create your folder, where you'd like to work. 
      * Adapt the `juliaWorkingDir` variable to your needs (line 5) and save it, (be aware of using /)
 2. Is a Modia plotting package installed? If not, please read: [Choose between several plot packages](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-between-several-plot-packages). This template shows examples for GLMakie and PyPlot.
-   * Valid options for `ENV["MODIA_PLOT"]` are: `"GLMakie"`, `"WGLMakie"`, `"CairoMakie"`, `"PyPlot"`, `"NoPlot"`, `"SilentNoPlot"`
-   * Make sure you add at least one of the corresponding Modia packages: ModiaPlot_GLMakie, ModiaPlot_WGLMakie, ModiaPlot_CairoMakie, ModiaPlot_PyPlot
+   * Valid options for `ENV["SignalTablesPlotPackage"]` are: `"GLMakie"`, `"WGLMakie"`, `"CairoMakie"`, `"PyPlot"`, `"NoPlot"`, `"SilentNoPlot"`
+   * Make sure you add at least one of the corresponding Modia packages: SignalTablesInterface_GLMakie, SignalTablesInterface_WGLMakie, SignalTablesInterface_CairoMakie, SignalTablesInterface_PyPlot
 3. Do you want to use Modia3D for 3D simulations and also visualize your results? If yes, please read: [Choose a 3D renderer](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-a-3d-renderer)
    * Set an environment variable or add it to the startup.jl file (remove # in last line of template)
      * `ENV["DLR_VISUALIZATION"] = "<path-to-library>/Visualization/Extras/SimVis"`
@@ -48,16 +48,16 @@ end
 ### Options are: GLMakie, WGLMakie, CairoMakie, PyPlot, NoPlot, SilentNoPlot
 ### Use GLMakie (remove #= =#)
 #=
-ENV["MODIA_PLOT"] = "GLMakie"
-println("... ENV[\"MODIA_PLOT\"] = \"", ENV["MODIA_PLOT"], "\"")
+ENV["SignalTablesPlotPackage"] = "GLMakie"
+println("... ENV[\"SignalTablesPlotPackage\"] = \"", ENV["SignalTablesPlotPackage"], "\"")
 =#
 
 ### Use PyPlot, with Julia's Python (remove #= =#)
 #=
 ENV["PYTHON"] = ""
 ENV["CONDA_JL_USE_MINIFORGE"] = "1"
-ENV["MODIA_PLOT"] = "PyPlot"
-println("... ENV[\"MODIA_PLOT\"] = \"", ENV["MODIA_PLOT"], "\"")
+ENV["SignalTablesPlotPackage"] = "PyPlot"
+println("... ENV[\"SignalTablesPlotPackage\"] = \"", ENV["SignalTablesPlotPackage"], "\"")
 =#
 
 ########################### DLR Visualization Library ################################### 
