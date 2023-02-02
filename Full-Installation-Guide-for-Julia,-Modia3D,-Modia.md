@@ -42,6 +42,8 @@ Downloading, installing and testing packages take some time, so be patient and d
       * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
     * Do you want to develop your own package?
       * `] dev "path-to-my-package"` 
+    * Update all installed packages.
+      * `] update` 
 3. Configure Julia with a startup.jl file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
