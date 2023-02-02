@@ -35,7 +35,7 @@ Downloading, installing and testing packages take some time, so be patient and d
 2. Adding some packages, typing the following into the `REPL`
     * `] add Revise`
     * Do you want to use Modia3D?
-      * `] add Modia3D`
+      * `] add Modia3D, Modia`
     * It is recommended to also add the following packages, in order that all tests and examples can be executed in your standard environment.
       * `] add Measurements, MonteCarloMeasurements, Distributions`
     * Further packages are needed (list might not be complete):
@@ -88,10 +88,13 @@ It might be a bit tricky running `PyPlot`the first time.
 
 There are two ways of using `PyPlot`:
 
+1. Open a Julia `REPL`
+   * `] add SignalTablesInterface_PyPlot`
+2.
 * a: Use the Python distribution delivered with Julia. Add the following environment variables to your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl).
    * `ENV["PYTHON"] = ""`
    * `ENV["CONDA_JL_USE_MINIFORGE"] = "1"`
-   * `ENV["MODIA_PLOT"] = "PyPlot"`
+   * `ENV["SignalTablesPlotPackage"] = "PyPlot"`
 
 * b: Install/use your own Anacondy Python distribution. Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way 
    * Check if Anaconda Python is already installed 
