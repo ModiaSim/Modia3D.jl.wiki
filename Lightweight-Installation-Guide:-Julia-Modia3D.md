@@ -42,17 +42,19 @@ Downloading, installing and testing packages take some time, so be patient and d
          * **NOTE**: Set: `ENV["SignalTablesPlotPackage"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
       * `] add SignalTablesInterface_CairoMakie`  
          * **NOTE**: Set: `ENV["SignalTablesPlotPackage"] = "CairoMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
-3. Configure Julia with a startup.jl file
+3. Update all installed packages
+    * `] update`
+4. Configure Julia with a startup.jl file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
-4. Test Modia3D and Modia packages
+5. Test Modia3D and Modia packages
     * Open a Julia `REPL`
     * `using Modia3D`
     * `include("$(Modia3D.path)/test/Tutorial/BouncingSphere.jl")`
     * Further tests are available under
         * `include("$(Modia3D.path)/test/runtests.jl")`
     * `exit()`
-5. **Congratulations!!** 🥇 👍 
+6. **Congratulations!!** 🥇 👍 
 
 
 ***
