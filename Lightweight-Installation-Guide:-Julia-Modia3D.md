@@ -1,5 +1,5 @@
 # Getting started with Julia and Modia.
-The following installation guidelines are for Julia v1.6.3 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
+The following installation guidelines are for Julia v1.8.5 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
 These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation. If you're interested see the [extensive installation guide](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia). 
 
@@ -18,7 +18,7 @@ You need to define where all Julia packages like Modia3D and Modia are stored.
 ## Installing Julia
 1. Download the latest stable version of Julia, based on the platform you are using, if available use a portable version from the [Julia](https://julialang.org/downloads/) homepage [https://julialang.org/downloads/](https://julialang.org/downloads/)
 2. Unzip Julia (portable) in your Julia installation directory `<path-to-julia-installation>`
-    * E.g. `<path-to-julia-installation> = D:/software/julia-1.6.3`
+    * E.g. `<path-to-julia-installation> = D:/software/julia-1.8.5`
 3. Add the Julia installation directory to the `PATH` environment variable 
 `PATH = <path-to-julia-installation>\bin`
 4. Test Julia
@@ -33,17 +33,15 @@ You need to define where all Julia packages like Modia3D and Modia are stored.
 Downloading, installing and testing packages take some time, so be patient and drink a cup of coffee.
 1. Open a Julia `REPL`
     * Open a command window (cmd), write down `julia`. This opens a Julia `REPL`
-2. Adding some packages, typing the following into the `REPL` 
+2. Adding some packages, typing the following into the `REPL` (list might not be complete)
     * `] add Revise, Modia, Modia3D`
-    * `] add Measurements, MonteCarloMeasurements, Distributions`
-    * `] add Unitful, DifferentialEquations, StaticArrays, DoubleFloats`
     * [Choose between several plot packages](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia#choose-between-several-plot-packages): one or more of the following packages should be installed.
-      * `] add ModiaPlot_GLMakie`     
-         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
-      * `] add ModiaPlot_WGLMakie`    
-         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
-      * `] add ModiaPlot_CairoMakie`  
-         * **NOTE**: Set: `ENV["MODIA_PLOT"] = "CairoMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+      * `] add SignalTablesInterface_GLMakie`     
+         * **NOTE**: Set: `ENV["SignalTablesPlotPackage"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+      * `] add SignalTablesInterface_WGLMakie`    
+         * **NOTE**: Set: `ENV["SignalTablesPlotPackage"] = "WGLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+      * `] add SignalTablesInterface_CairoMakie`  
+         * **NOTE**: Set: `ENV["SignalTablesPlotPackage"] = "CairoMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
 3. Configure Julia with a startup.jl file
     * Create folder `config` under `<path-to-julia-home>/.julia`
     * Open [startup.jl template](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl), adapt it to your needs and save it under `<path-to-julia-home>/.julia/config/startup.jl`
