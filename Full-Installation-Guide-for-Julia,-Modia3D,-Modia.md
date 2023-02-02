@@ -80,8 +80,8 @@ Modia offers an interface to several plot packages. For getting started it might
 ### Use a [Makie](http://makie.juliaplots.org/stable/) package for plotting
 Let's say you'd like to use `"GLMakie"`, for the other Makie packages it works equivalent.
 1. Open a Julia `REPL`
-   * `] add ModiaPlot_GLMakie`
-2. Set: `ENV["MODIA_PLOT"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
+   * `] add SignalTablesInterface_GLMakie`
+2. Set: `ENV["SignalTablesPlotPackage"] = "GLMakie"` in your [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
 
 ### Use [PyPlot](https://github.com/JuliaPy/PyPlot.jl) for plotting
 It might be a bit tricky running `PyPlot`the first time. 
@@ -101,8 +101,8 @@ It might be a bit tricky running `PyPlot`the first time.
       * https://www.anaconda.com/
    * Set an environment variable or add it to the [startup.jl file](https://github.com/ModiaSim/Modia3D.jl/wiki/Template-for-startup.jl)
       * `ENV["PYTHON"] = "<path-to-python-installation>/python.exe"`
-      * `ENV["MODIA_PLOT"] = "PyPlot"`
-   * Please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
+      * `ENV["SignalTablesPlotPackage"] = "PyPlot"`
+   * If you'll encounter issues, please, follow instructions from https://github.com/ModiaSim/Modia.jl/wiki/Installing-PyPlot-in-a-robust-way
       * If it's not working try `Pkg.add("PyCall")`, `Pkg.build("PyCall")` and `Pkg.add("PyPlot")` several times, and also with a different order.
 
 
