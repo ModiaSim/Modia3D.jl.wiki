@@ -1,5 +1,5 @@
 # Getting started with Julia and Modia.
-The following installation guidelines are for Julia v1.8.5 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
+The following installation guidelines are for Julia v1.9.0 under Windows 10. If it is possible use a portable version. For Linux or Mac users the installation steps should be quite similar. 
 
 These installation guidelines are a lightweight version. Therefore, we use package [Makie](http://makie.juliaplots.org/stable/) for plotting, and there is no [3D simulation](https://github.com/ModiaSim/Modia3D.jl). Thus, we can skip installing Python (Anaconda Python) for PyPlot and the [DLR Visualization Library](https://visualization.ltx.de/) for 3D simulation. If you're interested see the [extensive installation guide](https://github.com/ModiaSim/Modia3D.jl/wiki/Full-Installation-Guide-for-Julia,-Modia3D,-Modia). 
 
@@ -18,7 +18,7 @@ You need to define where all Julia packages like Modia3D and Modia are stored.
 ## Installing Julia
 1. Download the latest stable version of Julia, based on the platform you are using, if available use a portable version from the [Julia](https://julialang.org/downloads/) homepage [https://julialang.org/downloads/](https://julialang.org/downloads/)
 2. Unzip Julia (portable) in your Julia installation directory `<path-to-julia-installation>`
-    * E.g. `<path-to-julia-installation> = D:/software/julia-1.8.5`
+    * E.g. `<path-to-julia-installation> = D:/software/julia-1.9.0`
 3. Add the Julia installation directory to the `PATH` environment variable 
 `PATH = <path-to-julia-installation>\bin`
 4. Test Julia
